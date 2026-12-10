@@ -19,19 +19,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout dukjoon.github.io (main)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
 
       - name: Checkout dukjoon/idea-capture
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: dukjoon/idea-capture
           path: _idea_capture
+          ssh-key: ${{ secrets.IDEA_CAPTURE_DEPLOY_KEY }}
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -76,7 +77,7 @@ jobs:
 
       - name: Setup Node
         if: steps.check_new.outputs.has_new == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
